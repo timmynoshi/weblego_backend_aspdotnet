@@ -1,0 +1,6 @@
+@weblego_backend_aspdotnet_HostAddress = http://localhost:5048
+
+GET {{weblego_backend_aspdotnet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
