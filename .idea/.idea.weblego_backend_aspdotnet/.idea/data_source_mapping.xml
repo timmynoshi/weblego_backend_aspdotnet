@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/../weblego_sqlquery/weblego-query-create.sql" value="db3dff43-7763-4877-a0a5-d3db81c0019e" />
+    <file url="file://$PROJECT_DIR$/../weblego_sqlquery/weblego-query-insert.sql" value="db3dff43-7763-4877-a0a5-d3db81c0019e" />
+    <file url="file://$PROJECT_DIR$/../weblego_sqlquery/weblego-query-playground.sql" value="db3dff43-7763-4877-a0a5-d3db81c0019e" />
+  </component>
+</project>
