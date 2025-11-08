@@ -9,5 +9,9 @@ namespace weblego_backend_aspdotnet.Models.DTOs
         public int? DoTuoi { get; set; }
         public decimal DonGia { get; set; }
         public string HinhAnhChinh { get; set; }
+        public string? MoTa { get; set; }
+        public int? SoLuong { get; set; }
+        public int? SoLuongGach { get; set; }
+        public List<string> HinhAnhPhu { get; set; }
     }
 }
