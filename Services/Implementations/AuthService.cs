@@ -35,12 +35,23 @@ namespace weblego_backend_aspdotnet.Services.Implementations
                 _jwtSettings
             );
 
+            var userProfile = new UserProfileResponseDto
+            {
+                Username = userAccount.TenDangNhap,
+                Email = userAccount.Email,
+                Role = userAccount.VaiTro,
+                // Map other fields from userAccount.IdNdNavigation if needed
+                FullName = userAccount.IdNdNavigation.HoTen,
+                DateOfBirth = userAccount.IdNdNavigation.NgaySinh,
+                PhoneNumber = userAccount.IdNdNavigation.SoDienThoai,
+                Address = userAccount.IdNdNavigation.DiaChi,
+                Ward = userAccount.IdNdNavigation.Phuong
+            };
+
             var response = new LoginResponseDto
             {
                 Token = token,
-                Username = userAccount.TenDangNhap,
-                Email = userAccount.Email,
-                Role = userAccount.VaiTro
+                UserProfile = userProfile
             };
 
             // Update last login time

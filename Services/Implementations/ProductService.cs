@@ -40,27 +40,21 @@ namespace weblego_backend_aspdotnet.Services.Implementations
             return products;
         }
 
-        public async Task<ProductDto> GetProductByIdAsync(string id)
+        public async Task<ProductDto> GetProductByIdAsync(string maSp)
         {
             var product = await _context.SanPhams
-                .Include(sp => sp.ChuDeNavigation)
-                .Include(sp => sp.HinhAnhSanPhams)
-                .Where(sp => sp.MaSp == id)
-                .Select(sp => new ProductDto
+                .Where(p => p.MaSp == maSp)
+                .Select(p => new ProductDto
                 {
-                    Id = sp.IdSp,
-                    MaSP = sp.MaSp,
-                    TenSP = sp.TenSp,
-                    TenChuDe = sp.ChuDeNavigation.TenChuDe,
-                    DoTuoi = sp.DoTuoi,
-                    DonGia = sp.DonGia ?? 0,
-                    MoTa = null, // MoTa does not exist in SanPham entity
-                    SoLuong = sp.SltonKho,
-                    SoLuongGach = sp.SoLuongGach,
-                    HinhAnhChinh = sp.HinhAnhSanPhams.FirstOrDefault(hasp => hasp.ThuTu == 1) != null 
-                        ? sp.HinhAnhSanPhams.FirstOrDefault(hasp => hasp.ThuTu == 1).UrlHinhAnh 
-                        : null,
-                    HinhAnhPhu = sp.HinhAnhSanPhams.Where(hasp => hasp.ThuTu != 1).Select(hasp => hasp.UrlHinhAnh).ToList()
+                    Id = p.IdSp,
+                    MaSP = p.MaSp,
+                    TenSP = p.TenSp,
+                    TenChuDe = p.ChuDeNavigation.TenChuDe,
+                    DoTuoi = p.DoTuoi,
+                    DonGia = p.DonGia ?? 0,
+                    HinhAnhChinh = p.HinhAnhSp,
+                    SoLuongGach = p.SoLuongGach,
+                    HinhAnhPhu = p.HinhAnhSanPhams.Where(h => h.ThuTu != 1).OrderBy(h => h.ThuTu).Select(h => h.UrlHinhAnh).ToList()
                 })
                 .FirstOrDefaultAsync();
 
