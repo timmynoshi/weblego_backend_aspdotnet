@@ -33,12 +33,15 @@ builder.Services.AddDbContext<WebLegoContext>(options =>
 
 builder.Services.AddControllers();
 
+builder.Services.Configure<ProductImageOptions>(builder.Configuration.GetSection("ProductImageOptions"));
+
 // Register custom services
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IWishlistService, WishlistService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 
 // Configure JWT Authentication
 builder.Services.AddAuthentication(options =>
