@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
 using weblego_backend_aspdotnet.Data;
+using weblego_backend_aspdotnet.Models.Constants;
 using weblego_backend_aspdotnet.Models.DTOs;
 using weblego_backend_aspdotnet.Models.Entities;
 using weblego_backend_aspdotnet.Services.Interfaces;
@@ -39,7 +40,7 @@ namespace weblego_backend_aspdotnet.Services.Implementations
                 IdNd = userId,
                 DiaChiGiaoHang = request.DiaChiGiaoHang,
                 NgayDatHang = DateTime.Now,
-                TrangThaiDonHang = "ChoXacNhan",
+                TrangThaiDonHang = OrderStatuses.PendingConfirmation,
                 TongTien = cart.GrandTotal
             };
 
@@ -68,7 +69,7 @@ namespace weblego_backend_aspdotnet.Services.Implementations
 
             // Tạo chi tiết thanh toán (hiện tại chỉ hỗ trợ COD)
             var phuongThucThanhToan = string.IsNullOrWhiteSpace(request.PhuongThucThanhToan)
-                ? "COD"
+                ? PaymentMethods.Cod
                 : request.PhuongThucThanhToan;
 
             var chiTietThanhToan = new ChiTietThanhToan
@@ -76,7 +77,7 @@ namespace weblego_backend_aspdotnet.Services.Implementations
                 IdHd = hoaDon.IdHd,
                 SoTien = cart.GrandTotal,
                 PhuongThuc = phuongThucThanhToan,
-                TrangThai = "ChoXuLy",
+                TrangThai = PaymentStatuses.Pending,
                 NgayThanhToan = DateTime.Now
             };
             _context.ChiTietThanhToans.Add(chiTietThanhToan);
@@ -203,6 +204,11 @@ namespace weblego_backend_aspdotnet.Services.Implementations
 
         public async Task<bool> UpdateOrderStatusAsync(int orderId, string status)
         {
+            if (string.IsNullOrWhiteSpace(status) || !OrderStatuses.All.Contains(status))
+            {
+                throw new ArgumentException("Trạng thái đơn hàng không hợp lệ", nameof(status));
+            }
+
             var hoaDon = await _context.HoaDons.FindAsync(orderId);
             if (hoaDon == null) return false;
 
