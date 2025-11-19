@@ -67,7 +67,7 @@ namespace weblego_backend_aspdotnet.Services.Implementations
                 }
             }
 
-            // Tạo chi tiết thanh toán (hiện tại chỉ hỗ trợ COD)
+            // Tạo chi tiết thanh toán (COD hoặc ONLINE - MoMo)
             var phuongThucThanhToan = string.IsNullOrWhiteSpace(request.PhuongThucThanhToan)
                 ? PaymentMethods.Cod
                 : request.PhuongThucThanhToan;
@@ -77,8 +77,12 @@ namespace weblego_backend_aspdotnet.Services.Implementations
                 IdHd = hoaDon.IdHd,
                 SoTien = cart.GrandTotal,
                 PhuongThuc = phuongThucThanhToan,
-                TrangThai = PaymentStatuses.Pending,
-                NgayThanhToan = DateTime.Now
+                TrangThai = phuongThucThanhToan == PaymentMethods.Cod
+                    ? PaymentStatuses.Success
+                    : PaymentStatuses.Pending,
+                NgayThanhToan = phuongThucThanhToan == PaymentMethods.Cod
+                    ? DateTime.Now
+                    : null
             };
             _context.ChiTietThanhToans.Add(chiTietThanhToan);
 

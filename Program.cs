@@ -34,6 +34,8 @@ builder.Services.AddDbContext<WebLegoContext>(options =>
 builder.Services.AddControllers();
 
 builder.Services.Configure<ProductImageOptions>(builder.Configuration.GetSection("ProductImageOptions"));
+builder.Services.Configure<MomoApiOptions>(builder.Configuration.GetSection("MomoApi"));
+builder.Services.AddHttpClient();
 
 // Register custom services
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -43,6 +45,7 @@ builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IWishlistService, WishlistService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IAdminOrderService, AdminOrderService>();
+builder.Services.AddScoped<IMomoPaymentService, MomoPaymentService>();
 
 // Configure JWT Authentication
 builder.Services.AddAuthentication(options =>

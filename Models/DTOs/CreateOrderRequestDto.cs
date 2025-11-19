@@ -4,6 +4,6 @@ namespace weblego_backend_aspdotnet.Models.DTOs
     {
         public string DiaChiGiaoHang { get; set; } = string.Empty;
         public string? GhiChu { get; set; }
-        public string PhuongThucThanhToan { get; set; } = "COD"; // COD hoặc VNPAY
+        public string PhuongThucThanhToan { get; set; } = "COD"; // COD hoặc ONLINE (MoMo)
     }
 }
