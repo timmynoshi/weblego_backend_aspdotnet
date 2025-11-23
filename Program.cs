@@ -17,6 +17,7 @@ builder.Services.AddCors(options =>
         policy =>
         {
             policy.WithOrigins("http://localhost:5173") // The origin of your frontend app
+                  .WithOrigins("http://localhost:8000") // Chatbot microservice
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });

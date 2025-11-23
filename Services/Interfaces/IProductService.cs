@@ -6,6 +6,7 @@ namespace weblego_backend_aspdotnet.Services.Interfaces
     public interface IProductService
     {
         Task<IEnumerable<ProductDto>> GetProductsAsync();
+        Task<IEnumerable<ProductDto>> SearchProductsAsync(string? keyword, int limit = 20);
         Task<ProductDto> GetProductByIdAsync(string id);
 
         Task<IEnumerable<ProductThemeDto>> GetProductThemesAsync();

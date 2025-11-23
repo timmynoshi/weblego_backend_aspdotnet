@@ -56,6 +56,49 @@ namespace weblego_backend_aspdotnet.Services.Implementations
             return products;
         }
 
+        public async Task<IEnumerable<ProductDto>> SearchProductsAsync(string? keyword, int limit = 20)
+        {
+            var query = _context.SanPhams
+                .Include(sp => sp.ChuDeNavigation)
+                .Include(sp => sp.HinhAnhSanPhams)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(keyword))
+            {
+                var normalized = keyword.Trim();
+                var likePattern = $"%{normalized}%";
+
+                query = query.Where(sp =>
+                    EF.Functions.Like(sp.TenSp ?? string.Empty, likePattern) ||
+                    EF.Functions.Like(sp.MaSp ?? string.Empty, likePattern) ||
+                    (sp.ChuDeNavigation != null && EF.Functions.Like(sp.ChuDeNavigation.TenChuDe ?? string.Empty, likePattern))
+                );
+            }
+
+            var results = await query
+                .OrderBy(sp => sp.TenSp)
+                .Take(Math.Max(1, Math.Min(limit, 50)))
+                .Select(sp => new ProductDto
+                {
+                    Id = sp.IdSp,
+                    MaSP = sp.MaSp,
+                    TenSP = sp.TenSp,
+                    TenChuDe = sp.ChuDeNavigation.TenChuDe,
+                    DoTuoi = sp.DoTuoi,
+                    DonGia = sp.DonGia ?? 0,
+                    HinhAnhChinh = sp.HinhAnhSanPhams.FirstOrDefault(hasp => hasp.ThuTu == 1) != null
+                        ? sp.HinhAnhSanPhams.FirstOrDefault(hasp => hasp.ThuTu == 1).UrlHinhAnh
+                        : null,
+                    HinhAnhPhu = sp.HinhAnhSanPhams.Where(hasp => hasp.ThuTu != 1).Select(hasp => hasp.UrlHinhAnh).ToList(),
+                    MoTa = null,
+                    SoLuong = sp.SltonKho,
+                    SoLuongGach = sp.SoLuongGach
+                })
+                .ToListAsync();
+
+            return results;
+        }
+
         public async Task<ProductDto> GetProductByIdAsync(string maSp)
         {
             var product = await _context.SanPhams
