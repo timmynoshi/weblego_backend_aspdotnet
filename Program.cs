@@ -7,6 +7,7 @@ using System.Text;
 using weblego_backend_aspdotnet.Configurations;
 using weblego_backend_aspdotnet.Services.Interfaces;
 using weblego_backend_aspdotnet.Services.Implementations;
+using weblego_backend_aspdotnet.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,6 +38,9 @@ builder.Services.AddControllers();
 builder.Services.Configure<ProductImageOptions>(builder.Configuration.GetSection("ProductImageOptions"));
 builder.Services.Configure<MomoApiOptions>(builder.Configuration.GetSection("MomoApi"));
 builder.Services.AddHttpClient();
+
+// Add Chatbot service for webhook integration
+builder.Services.AddHttpClient<ChatbotService>();
 
 // Register custom services
 builder.Services.AddScoped<IAuthService, AuthService>();

@@ -11,6 +11,7 @@ using weblego_backend_aspdotnet.Data;
 using weblego_backend_aspdotnet.Models.DTOs;
 using weblego_backend_aspdotnet.Models.Entities;
 using weblego_backend_aspdotnet.Services.Interfaces;
+using weblego_backend_aspdotnet.Services;
 
 namespace weblego_backend_aspdotnet.Services.Implementations
 {
@@ -19,15 +20,18 @@ namespace weblego_backend_aspdotnet.Services.Implementations
         private readonly WebLegoContext _context;
         private readonly ProductImageOptions _imageOptions;
         private readonly string _contentRootPath;
+        private readonly ChatbotService _chatbotService;
 
         public ProductService(
             WebLegoContext context,
             IOptions<ProductImageOptions> imageOptions,
-            IWebHostEnvironment environment)
+            IWebHostEnvironment environment,
+            ChatbotService chatbotService)
         {
             _context = context;
             _imageOptions = imageOptions.Value;
             _contentRootPath = environment.ContentRootPath;
+            _chatbotService = chatbotService;
         }
 
         public async Task<IEnumerable<ProductDto>> GetProductsAsync()
@@ -182,6 +186,9 @@ namespace weblego_backend_aspdotnet.Services.Implementations
             _context.SanPhams.Add(product);
             await _context.SaveChangesAsync();
 
+            // Notify chatbot about new product
+            await _chatbotService.NotifyProductUpdated("product_created", product.IdSp, MapToAdminProductDto(product));
+
             return MapToAdminProductDto(product);
         }
 
@@ -215,6 +222,9 @@ namespace weblego_backend_aspdotnet.Services.Implementations
             _context.Entry(product).Reference(p => p.ChuDeNavigation).Load();
             _context.Entry(product).Collection(p => p.HinhAnhSanPhams).Load();
 
+            // Notify chatbot about updated product
+            await _chatbotService.NotifyProductUpdated("product_updated", product.IdSp, MapToAdminProductDto(product));
+
             return MapToAdminProductDto(product);
         }
 
@@ -236,6 +246,10 @@ namespace weblego_backend_aspdotnet.Services.Implementations
             _context.SanPhams.Remove(product);
 
             await _context.SaveChangesAsync();
+            
+            // Notify chatbot about deleted product
+            await _chatbotService.NotifyProductUpdated("product_deleted", id);
+            
             return true;
         }
 
